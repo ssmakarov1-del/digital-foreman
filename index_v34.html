@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1722"><title>Строй сам v34</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1722;--bg2:#131e2c;--card:#1a2636;--card2:#213044;--ink:#eef4fb;--mut:#a9bbcf;--line:#2e4057;--field:#111c2a;--accent:#ffc83d;--accent-ink:#1b2433;--brand:#3b82f6;--brand-ink:#fff;--ok:#34c47c;--warn:#f5a524;--bad:#e5534b;--track:#2a3a50;--shadow:0 1px 2px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.18);--r:18px;--r-sm:12px}
+html[data-theme=light]{color-scheme:light;--bg:#f1f5f9;--bg2:#e8eef5;--card:#fff;--card2:#f6f9fc;--ink:#14243a;--mut:#53677e;--line:#d8e1eb;--field:#f6f9fc;--brand:#2563eb;--track:#e3eaf2;--accent:#f5b400;--shadow:0 1px 2px rgba(20,36,58,.06),0 8px 24px rgba(20,36,58,.06)}
+html[data-theme=black]{--bg:#000;--bg2:#0a0a0c;--card:#141417;--card2:#1c1c20;--ink:#fff;--mut:#b4b4bf;--line:#34343b;--field:#0d0d10;--track:#2a2a30}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:1080px;margin:auto;padding:12px 14px calc(104px + env(safe-area-inset-bottom))}
+h1{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.01em}h1 small{font-size:12px;font-weight:600;color:var(--mut);vertical-align:middle;margin-left:4px}
+h2{font-size:21px;letter-spacing:-.01em}h3{margin:0 0 6px;font-size:17px;letter-spacing:-.005em}p{overflow-wrap:anywhere;margin:6px 0}
+.muted{color:var(--mut)}
+
+/* Шапка */
+.appbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.appbar-in{max-width:1080px;margin:auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand p{margin:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+.logo{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--accent),#ff9f1c);color:var(--accent-ink)}
+#summary{margin:0;font-size:13px;color:var(--mut)}
+
+/* Карточки */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.card .card{box-shadow:none;background:var(--card2);border-radius:var(--r-sm);margin:10px 0}
+.notice{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r-sm);padding:10px 12px;background:var(--card);margin:4px 0 12px;font-size:13px;color:var(--mut)}
+
+/* Кнопки и поля */
+button,input,select,textarea{font:inherit;border-radius:12px}
+button{min-height:44px;margin:4px 6px 4px 0;padding:10px 16px;background:var(--brand);color:var(--brand-ink);border:0;cursor:pointer;font-weight:600;transition:transform .08s,filter .15s,background .15s}
+button:hover{filter:brightness(1.08)}button:active{transform:scale(.97)}
+button.primary{background:var(--accent);color:var(--accent-ink);font-weight:700}
+button.secondary{background:var(--field);color:var(--ink);border:1px solid var(--line)}
+button.danger{background:var(--bad)}
+button.link{background:none;color:var(--brand);padding:6px 0;min-height:36px}
+button:disabled{opacity:.5;cursor:default}
+label{display:block;margin:12px 0;font-size:14px;color:var(--mut)}
+input,select,textarea{width:100%;margin-top:4px;padding:12px;background:var(--field);color:var(--ink);border:1px solid var(--line);font-size:16px;min-height:46px}
+input[type=checkbox]{width:auto;min-height:0}
+input[type=file]{padding:9px}
+textarea{min-height:120px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Навигация: снизу на телефоне, слева на планшете в альбомной */
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:2px;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:40;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 1 0;min-width:48px;margin:0;padding:6px 2px;min-height:56px;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:600;border-radius:14px;white-space:nowrap}
+nav button span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.active{color:var(--ink);background:color-mix(in srgb,var(--accent) 22%,transparent)}
+nav button.active svg{stroke:var(--accent)}
+@media (min-width:1024px){
+  nav{top:0;right:auto;width:96px;flex-direction:column;justify-content:flex-start;padding:calc(76px + env(safe-area-inset-top)) 8px 16px;border-top:0;border-right:1px solid var(--line)}
+  nav button{flex:none;width:100%;min-height:66px;font-size:12px}
+  body{padding-left:96px}
+  main{padding-bottom:40px!important}
+}
+
+/* Модальные окна: нижняя шторка на телефоне */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:0;animation:fade .15s}
+.modal-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:740px;max-height:92vh;overflow:auto;animation:up .2s ease-out;box-shadow:var(--shadow)}
+.modal-box h2{margin-top:0}
+@media (min-width:700px){.modal-bg{align-items:center;padding:16px}.modal-box{border-radius:22px;max-height:88vh}}
+@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#message{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:2000;background:var(--accent);color:var(--accent-ink);padding:14px 16px;border-radius:14px;white-space:pre-wrap;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.photo{display:block;max-width:100%;max-height:340px;border-radius:12px;margin-top:8px}
+.code{min-height:250px;font:13px/1.4 ui-monospace,monospace}
+#print{display:none}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid;padding:7px;text-align:left}
+
+/* Прогресс-бары */
+.bar{height:10px;border-radius:99px;background:var(--track);overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--brand),#60a5fa);width:0;transition:width .4s ease}
+.bar.done>i{background:linear-gradient(90deg,var(--ok),#5be3a0)}
+.bar.money>i{background:linear-gradient(90deg,var(--accent),#ff9f1c)}
+.bar.thin{height:6px}
+
+/* Дашборд */
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 2px}
+.dash-head h2{margin:0}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.grid>.card,.kpis>.card{margin:0}
+.kpis{margin-bottom:12px}
+.hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{--p:0;flex:none;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--track) 0)}
+.ring>div{width:104px;height:104px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.ring b{font-size:30px;line-height:1;letter-spacing:-.02em}.ring span{display:block;font-size:12px;color:var(--mut)}
+.hero-info{flex:1;min-width:200px}
+.hero-info .next{font-weight:700;font-size:17px;margin:2px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--mut)}
+.kpis{display:grid;gap:12px;grid-template-columns:1fr}
+.kpi{padding:14px 16px}
+.kpi .label{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.kpi .label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--brand))}
+.kpi .value{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:4px 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .hint{font-size:12px;color:var(--mut);margin:2px 0 0}
+.kpi.k-plan{--c:var(--brand)}.kpi.k-paid{--c:var(--ok)}.kpi.k-left{--c:var(--warn)}
+.locked{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stage-row{display:block;width:100%;text-align:left;background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:10px 2px;font-weight:400;min-height:0}
+.stage-row:first-of-type{border-top:0}
+.stage-row:hover{filter:none;background:color-mix(in srgb,var(--card2) 70%,transparent)}
+.stage-row .top{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.stage-row .top b{font-weight:600}.stage-row .top span{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage-row .sub{font-size:12px;color:var(--mut)}
+.stage-row.current .top b::after{content:" • сейчас";color:var(--accent);font-weight:700}
+.stages-list{columns:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:0}
+.pct{font-weight:700;font-variant-numeric:tabular-nums}
+
+@media (min-width:640px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .kpis>.locked{grid-column:span 2}
+}
+@media (min-width:768px){
+  main{padding-left:20px;padding-right:20px}
+  .appbar-in{padding-left:20px;padding-right:20px}
+  .grid.two{grid-template-columns:1.1fr .9fr}
+  .stages-list{columns:2;column-gap:24px}
+  .stages-list .stage-row{break-inside:avoid}
+  .stage-row:first-of-type{border-top:1px solid var(--line)}
+}
+@media print{body>*:not(#print){display:none!important}#print{display:block;background:white;color:black;padding:15px}}
+</style></head><body>
+<header class="appbar"><div class="appbar-in"><div class="brand"><span class="logo" aria-hidden="true">С</span><div><h1>Строй сам <small>v34</small></h1><p id="address" class="muted"></p></div></div><p id="summary"></p></div></header><main><div class="notice">Локальная сборка. PIN скрывает интерфейс, но не шифрует базу. Нет онлайн-цен и автоматических оплат.</div><div id="screen"></div></main><nav id="nav"></nav><div id="message" hidden role="status"></div><div id="modalRoot"></div><div id="print"></div>
+<script>
+'use strict';
+const DB='stroisam33';
+const NAMES=['items','orders','payments','income','usage','partners','requests','ledger','media','priceLog'];
+const STORES=['project',...NAMES,'archives'];
+const MAX_FILE=20*1024*1024,MAX_MEDIA=60*1024*1024,MAX_BACKUP=100*1024*1024;
+const CATS=['Материалы','Работы','Спецтехника','Логистика'];
+const STAGES=['Проект и изыскания','Организация площадки','Водоотвод и защита участка','Разбивка и земляные работы','Сваи по проекту','Фундамент и плита','Подпорные стены и гидроизоляция','Каркас первого этажа','Перекрытие и лестница','Второй этаж','Стены и перегородки','Кровля','Окна и двери','Инженерные системы','Черновая отделка','Фасад','Чистовая отделка','Благоустройство','Итоговая приёмка'];
+const GUIDE=['Сверьте границы, изыскания и согласованные чертежи.','Организуйте въезд, разгрузку, хранение и безопасные зоны.','Порядок защиты участка согласуйте с проектировщиком.','Проверьте оси, отметки и фактический грунт основания.','Размеры, технология и армирование — по проекту.','До заливки примите основание, опалубку, арматуру и закладные.','Осмотрите дренаж и изоляцию до закрытия и засыпки.','Контролируйте геометрию, армирование и документы.','Нагрузки и снятие опор — по подтверждённым условиям.','Сверьте отметки и опоры кровли.','Проверьте блоки, проёмы, связи и перемычки.','Проверьте скрываемые слои, примыкания и водосток.','Сверьте проёмы до заказа и монтажные примыкания.','Испытания и фото коммуникаций — до отделки.','Примите основания, гидроизоляцию и готовность к покрытиям.','Проверьте слои, крепления и узлы фасада.','Составьте список замечаний и проверьте оборудование.','Сохраните доступ к сетям и водоотвод.','Соберите исполнительные документы, гарантии и копию проекта.'];
+
+const $=id=>document.getElementById(id);
+const copy=x=>structuredClone(x);
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'r_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+if(typeof structuredClone!=='function'){
+  document.body.innerHTML='<div style="padding:20px;color:#c00;background:#111">Ваш браузер устарел (нет structuredClone). Нужен iOS 15.4+ / Safari 15.4+ или современный Chrome/Firefox.</div>';
+  throw new Error('structuredClone недоступен');
+}
+
+function assert(ok,text){if(!ok)throw Error(text)}
+function date(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function validDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T12:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s}
+function cents(v){assert(String(v).trim()!=='','Укажите сумму');const n=Number(v),c=Math.round(n*100);assert(Number.isFinite(n)&&n>=0&&Number.isSafeInteger(c)&&c<=1e14,'Неверная сумма');return c}
+const rub=c=>(c/100).toLocaleString('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:2});
+function positive(v){const n=Number(v);assert(Number.isFinite(n)&&n>0,'Нужно положительное количество');return n}
+function fillInvestor(s){
+  assert(s&&s.settings,'Нет настроек');
+  if(s.settings.investor===undefined)s.settings.investor='';
+  assert(typeof s.settings.investor==='string'&&(!s.settings.investor||/^\d{10,15}$/.test(s.settings.investor)),'Некорректный телефон инвестора');
+}
+function fresh(){const s={app:'stroisam33',schema:1,revision:0,pin:null,settings:{address:'',manager:'',investor:'',theme:'dark',markups:Object.fromEntries(CATS.map(k=>[k,0]))},stages:STAGES.map(()=>({p:0})),extra:{}};NAMES.forEach(k=>s[k]=[]);return s}
+
+let state=fresh(),db=null,ready=false,busy=false,owner=false,tab='home',epoch=0,active=Date.now(),pinBusy=false,pinAfter=0,urls=[];
+
+function notify(t){$('message').textContent=t;$('message').hidden=false;clearTimeout(notify.t);notify.t=setTimeout(()=>$('message').hidden=true,6500)}
+async function safe(fn){try{return await fn()}catch(e){console.error(e);notify(e.message||String(e))}}
+function access(){assert(owner,'Сначала откройте кассу во вкладке «Деньги»')}
+
+const cost=x=>Math.round(x.qty*x.price);
+const total=x=>Math.round(cost(x)*(1+x.markup/100));
+
+function net(s,fn=()=>true){return s.payments.filter(fn).reduce((a,p)=>a+(p.type==='refund'?-p.amount:p.amount),0)}
+function quantity(s,id,field){return s.orders.filter(o=>o.status!=='cancelled').flatMap(o=>o.lines).filter(l=>l.itemId===id).reduce((a,l)=>a+l[field],0)}
+const ordered=(s,id)=>quantity(s,id,'qty');
+const received=(s,id)=>quantity(s,id,'received');
+const used=(s,id)=>s.usage.filter(u=>u.itemId===id).reduce((a,u)=>a+u.qty,0);
+const stock=(s,id)=>Math.round((received(s,id)-used(s,id))*1e6)/1e6;
+
+function commissions(s,r,p){
+  const t={accrual:0,reduction:0,receipt:0,return:0};
+  s.ledger.filter(l=>l.requestId===r&&l.partnerId===p).forEach(l=>t[l.type]+=l.amount);
+  t.effective=t.accrual-t.reduction;
+  t.net=t.receipt-t.return;
+  t.balance=t.effective-t.net;
+  return t;
+}
+
+function moneyOK(v,zero=true){assert(Number.isSafeInteger(v)&&v>=(zero?0:1)&&v<=1e14,'Неверные копейки')}
+
+function validate(s){
+  assert(s&&s.app==='stroisam33'&&s.schema===1,'Неверный формат проекта');
+  assert(Number.isSafeInteger(s.revision)&&s.revision>=0,'Неверная ревизия');
+  assert(s.settings&&typeof s.settings.address==='string'&&typeof s.settings.manager==='string','Неверные настройки');
+  assert(s.settings.investor===undefined||(typeof s.settings.investor==='string'&&(!s.settings.investor||/^\d{10,15}$/.test(s.settings.investor))),'Неверный телефон инвестора');
+  assert(Array.isArray(s.stages)&&s.stages.length===19&&s.stages.every(x=>Number.isFinite(x.p)&&x.p>=0&&x.p<=100),'Неверные этапы');
+  NAMES.forEach(k=>{
+    assert(Array.isArray(s[k])&&s[k].length<=20000,'Неверный раздел '+k);
+    const seen=new Set();
+    s[k].forEach(x=>{assert(x&&typeof x.id==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(x.id)&&!seen.has(x.id),'Дубликат или неверный ID: '+k);seen.add(x.id)});
+  });
+  const items=new Map(s.items.map(x=>[x.id,x]));
+  const orders=new Map(s.orders.map(x=>[x.id,x]));
+  const partners=new Set(s.partners.map(x=>x.id));
+  const requests=new Map(s.requests.map(x=>[x.id,x]));
+  s.items.forEach(x=>{
+    assert(typeof x.name==='string'&&x.name.trim()&&typeof x.unit==='string'&&x.unit.trim(),'Нет названия или единицы');
+    assert(CATS.includes(x.cat)&&Number.isFinite(x.qty)&&x.qty>0,'Неверная позиция');
+    moneyOK(x.price);
+    assert(Number.isFinite(x.markup)&&x.markup>=0&&x.markup<=500,'Наценка 0–500%');
+    assert(Number.isInteger(x.stage)&&x.stage>=-1&&x.stage<19,'Неверный этап');
+    assert(Array.isArray(x.offers),'Нет массива предложений');
+    x.offers.forEach(o=>{assert(o.supplier&&typeof o.supplier==='string','Нет поставщика');moneyOK(o.price);if(o.delivery!==null)moneyOK(o.delivery)});
+  });
+  s.orders.forEach(o=>{
+    assert(typeof o.supplier==='string'&&o.supplier.trim(),'Нет поставщика');
+    assert(['draft','sent','confirmed','expected','partial','received','cancelled'].includes(o.status),'Неверный статус');
+    assert(Array.isArray(o.lines)&&o.lines.length,'Пустой заказ');
+    if(o.delivery!==null)moneyOK(o.delivery);
+    o.lines.forEach(l=>{assert(items.has(l.itemId),'Заказ без позиции');assert(Number.isFinite(l.qty)&&l.qty>0&&Number.isFinite(l.received)&&l.received>=0&&l.received<=l.qty,'Неверная приёмка');moneyOK(l.price)});
+    const any=o.lines.some(l=>l.received>0),all=o.lines.every(l=>l.received===l.qty);
+    assert(o.status!=='cancelled'||!any,'Отмена полученного');
+    assert(o.status!=='received'||all,'Неполная приёмка');
+    assert(o.status!=='partial'||(any&&!all),'Неверный частичный статус');
+  });
+  const balances=new Map();
+  s.payments.forEach(p=>{
+    moneyOK(p.amount,false);
+    assert(validDate(p.date)&&['payment','refund'].includes(p.type),'Неверный платёж');
+    assert(p.itemId===null||items.has(p.itemId),'Платёж без позиции');
+    if(p.orderId!==null){const o=orders.get(p.orderId);assert(o,'Платёж без заказа');assert(p.itemId===null||o.lines.some(l=>l.itemId===p.itemId),'Чужая позиция')}
+    const keys=[p.itemId?'i:'+p.itemId:p.orderId?'o:'+p.orderId:'general'];
+    if(p.itemId&&p.orderId)keys.push('o:'+p.orderId);
+    keys.forEach(k=>balances.set(k,(balances.get(k)||0)+(p.type==='refund'?-p.amount:p.amount)));
+  });
+  balances.forEach(n=>assert(n>=0,'Возврат больше оплаты'));
+  s.income.forEach(x=>{moneyOK(x.amount,false);assert(validDate(x.date),'Неверная дата')});
+  s.usage.forEach(u=>assert(items.has(u.itemId)&&items.get(u.itemId).cat==='Материалы'&&Number.isFinite(u.qty)&&u.qty>0,'Неверное списание'));
+  s.items.forEach(x=>assert(stock(s,x.id)>=-0.000001,'Отрицательный склад: '+x.name));
+  s.partners.forEach(p=>assert(typeof p.name==='string'&&p.name.trim()&&typeof p.phone==='string','Неверный партнёр'));
+  s.requests.forEach(r=>{
+    assert(typeof r.title==='string'&&r.title.trim(),'Нет названия');
+    assert(['draft','prepared','sent','assigned','progress','done','cancelled'].includes(r.status),'Статус заявки');
+    assert(Array.isArray(r.itemIds)&&r.itemIds.every(id=>items.has(id)),'Заявка без позиции');
+    assert(r.partnerId===null||partners.has(r.partnerId),'Нет подрядчика');
+    assert(Number.isFinite(r.volume)&&r.volume>=0,'Неверный объём');
+  });
+  const running=new Map(),refs=new Set();
+  s.ledger.forEach(l=>{
+    moneyOK(l.amount,false);
+    assert(validDate(l.date)&&requests.has(l.requestId)&&partners.has(l.partnerId),'Комиссия без связи');
+    assert(['accrual','reduction','receipt','return'].includes(l.type)&&typeof l.basis==='string'&&l.basis.trim(),'Неверная комиссия');
+    if(l.reference){const ref=l.partnerId+'|'+l.reference;assert(!refs.has(ref),'Повторный номер');refs.add(ref)}
+    const k=l.requestId+'|'+l.partnerId,t=running.get(k)||{effective:0,net:0};
+    if(l.type==='accrual')t.effective+=l.amount;
+    if(l.type==='reduction'){assert(l.amount<=t.effective,'Уменьшение > обязательства');t.effective-=l.amount}
+    if(l.type==='receipt'){assert(l.amount<=Math.max(0,t.effective-t.net),'Получение > долга');t.net+=l.amount}
+    if(l.type==='return'){assert(l.amount<=t.net,'Возврат > полученного');t.net-=l.amount}
+    running.set(k,t);
+  });
+  let size=0;
+  s.media.forEach(m=>{
+    assert(['photo','document'].includes(m.kind)&&['image/jpeg','image/png','image/webp','application/pdf'].includes(m.mime),'Неверный тип');
+    assert(Number.isSafeInteger(m.size)&&m.size>0&&m.size<=MAX_FILE,'Неверный размер');
+    assert(m.kind!=='photo'||m.mime.startsWith('image/'),'Фото не изображение');
+    size+=m.size;
+  });
+  assert(size<=MAX_MEDIA,'Медиа больше 60 МБ');
+  if(s.pin)assert(typeof s.pin.salt==='string'&&typeof s.pin.hash==='string'&&atob(s.pin.salt).length===16&&atob(s.pin.hash).length===32,'Неверный PIN');
+}
+
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>STORES.forEach(k=>r.result.createObjectStore(k,{keyPath:'id'}));r.onsuccess=()=>{db=r.result;db.onversionchange=()=>{db.close();ready=false;lock();notify('Перезагрузите')};resolve()};r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Закройте другие вкладки'))})}
+
+function projectRecord(s){const p=copy(s);NAMES.forEach(k=>delete p[k]);p.id='main';return p}
+
+function readState(){return new Promise((resolve,reject)=>{const tx=db.transaction(['project',...NAMES]),out={};['project',...NAMES].forEach(k=>{const r=k==='project'?tx.objectStore(k).get('main'):tx.objectStore(k).getAll();r.onsuccess=()=>out[k]=r.result});tx.oncomplete=()=>{if(!out.project)return resolve(null);const s=out.project;delete s.id;NAMES.forEach(k=>s[k]=k==='media'?out[k].map(({blob,...m})=>m):out[k]);resolve(s)};tx.onerror=tx.onabort=()=>reject(tx.error||Error('Ошибка чтения'))})}
+
+function getRow(store,id){return new Promise((resolve,reject)=>{const r=db.transaction(store).objectStore(store).get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+
+function persist(next,old,files=[],archive=null,replace=false){
+  const changed=NAMES.filter(k=>replace||JSON.stringify(next[k])!==JSON.stringify(old[k]));
+  const names=[...new Set(['project',...changed,...(archive?['archives']:[])])];
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(names,'readwrite');
+    const p=tx.objectStore('project'),r=p.get('main');
+    let reason='';
+    r.onsuccess=()=>{try{
+      assert((r.result?.revision??0)===old.revision,'Проект изменён в другой вкладке');
+      const supplied=new Map(files.map(x=>[x.id,x.blob]));
+      changed.forEach(k=>{
+        const store=tx.objectStore(k);
+        const before=new Map(old[k].map(x=>[x.id,x]));
+        const after=new Set(next[k].map(x=>x.id));
+        if(replace)store.clear();
+        else before.forEach((x,id)=>{if(!after.has(id))store.delete(id)});
+        next[k].forEach(x=>{
+          if(k==='media'){
+            if(supplied.has(x.id))store.put({...x,blob:supplied.get(x.id)});
+            else assert(!replace&&JSON.stringify(before.get(x.id))===JSON.stringify(x),'Нет содержимого '+x.name);
+          }else if(replace||JSON.stringify(before.get(x.id))!==JSON.stringify(x))store.put(x);
+        });
+      });
+      if(archive)tx.objectStore('archives').put(archive);
+      p.put(projectRecord(next));
+    }catch(e){reason=e.message;tx.abort()}};
+    tx.oncomplete=resolve;
+    tx.onerror=tx.onabort=()=>reject(Error(reason||'Запись отменена; прежние данные сохранены'));
+  });
+}
+
+async function commit(fn,opt={}){
+  assert(ready&&!busy,'Дождитесь готовности');
+  busy=true;
+  try{
+    const next=copy(state);fn(next);next.revision=state.revision+1;
+    validate(next);
+    await persist(next,state,opt.files||[],opt.archive||null,!!opt.replace);
+    state=next;render();
+  }finally{busy=false}
+}
+
+/* КОНЕЦ ЧАСТИ 1 *//* ЧАСТЬ 2: UI и операции */
+function E(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function card(parent,title){const c=E('section',undefined,'card');if(title)c.append(E('h3',title));parent.append(c);return c}
+function button(parent,text,fn,cls=''){
+  const b=E('button',text,cls);b.type='button';
+  b.onclick=()=>safe(async()=>{b.disabled=true;try{await fn()}finally{b.disabled=false}});
+  parent.append(b);return b;
+}
+function input(parent,label,value='',type='text'){const l=E('label',label),f=document.createElement('input');f.type=type;f.value=value;if(type==='number')f.step='any';l.append(f);parent.append(l);return f}
+function select(parent,label,opts,value){const l=E('label',label),f=document.createElement('select');opts.forEach(([v,t])=>{const o=E('option',t);o.value=v;f.append(o)});if(value!==undefined)f.value=value;l.append(f);parent.append(l);return f}
+
+function closeModal(){$('modalRoot').innerHTML=''}
+function modal(title){
+  $('modalRoot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal-box"><h2>'+escH(title)+'</h2><div id="modalBody"></div><button type="button" class="secondary" onclick="closeModal()" style="margin-top:16px">Закрыть</button></div></div>';
+  return $('modalBody');
+}
+
+function form(title,fields,fn){
+  const d=modal(title),f={};
+  fields.forEach(([key,label,value,type])=>{
+    f[key]=Array.isArray(type)?select(d,label,type,value):input(d,label,value??'',type||'text');
+  });
+  button(d,'Сохранить',async()=>{
+    await fn(Object.fromEntries(Object.entries(f).map(([k,v])=>[k,v.value])));
+    closeModal();
+  },'primary');
+  return f;
+}
+
+function confirm(title,fn){
+  const d=modal(title);d.append(E('p','Подтвердите действие.'));
+  button(d,'Подтвердить',async()=>{await fn();closeModal()},'danger');
+}
+
+function textBox(title,text){
+  const d=modal(title),f=document.createElement('textarea');
+  f.className='code';f.value=text;d.append(f);
+  button(d,'Скопировать',async()=>{
+    try{await navigator.clipboard.writeText(f.value);notify('Скопировано')}
+    catch(e){f.focus();f.select();notify('Выделено. Нажмите «Копировать» вручную')}
+  });
+}
+
+const stageOptions=()=>[['-1','Без этапа'],...STAGES.map((x,i)=>[String(i),(i+1)+'. '+x])];
+
+function render(){
+  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+  document.documentElement.dataset.theme=state.settings.theme;
+  $('summary').textContent='Позиций '+state.items.length+' · Клиентская смета '+rub(state.items.reduce((a,x)=>a+total(x),0));
+  $('address').textContent=state.settings.address||'Адрес объекта не указан';
+  $('nav').replaceChildren();
+  TABS.forEach(([key,label,icon])=>{
+    const b=E('button',undefined,tab===key?'active':'');b.type='button';
+    b.setAttribute('aria-label',label);if(tab===key)b.setAttribute('aria-current','page');
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>';
+    b.append(E('span',label));
+    b.onclick=()=>{tab=key;render();window.scrollTo(0,0)};
+    $('nav').append(b);
+  });
+  $('screen').replaceChildren();
+  ({home:homeUI,project:projectUI,stages:stagesUI,estimate:estimateUI,supply:supplyUI,money:moneyUI,teams:teamsUI})[tab]($('screen'));
+}
+
+/* v34: навигация и дашборд (только чтение состояния, без записи) */
+const TABS=[
+  ['home','Обзор','<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'],
+  ['stages','Этапы','<path d="M4 20h16"/><path d="M6 16v-4M10 16V8M14 16v-6M18 16V5"/>'],
+  ['estimate','Смета','<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>'],
+  ['supply','Закупки','<path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'],
+  ['money','Деньги','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>'],
+  ['teams','Бригады','<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 010 6M18 14c2 .7 3 2.8 3 6"/>'],
+  ['project','Проект','<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>']
+];
+
+const clampPct=v=>Math.max(0,Math.min(100,Number(v)||0));
+const fmtPct=v=>(Math.round(v*10)/10).toLocaleString('ru-RU')+'%';
+function bar(parent,pct,cls=''){const b=E('div',undefined,'bar '+cls+(pct>=100&&!cls.includes('money')?' done':'')),i=E('i');i.style.width=clampPct(pct)+'%';b.setAttribute('role','progressbar');b.setAttribute('aria-valuemin','0');b.setAttribute('aria-valuemax','100');b.setAttribute('aria-valuenow',String(Math.round(clampPct(pct))));b.append(i);parent.append(b);return b}
+function stageTotal(s,i){return s.items.filter(x=>x.stage===i).reduce((a,x)=>a+total(x),0)}
+function overall(s){
+  const avg=s.stages.reduce((a,x)=>a+clampPct(x.p),0)/s.stages.length;
+  const weights=s.stages.map((_,i)=>stageTotal(s,i)),sum=weights.reduce((a,b)=>a+b,0);
+  const weighted=sum>0?s.stages.reduce((a,x,i)=>a+clampPct(x.p)*weights[i],0)/sum:null;
+  return {avg,weighted,done:s.stages.filter(x=>x.p>=100).length,started:s.stages.filter(x=>x.p>0&&x.p<100).length};
+}
+function goStage(i){tab='stages';render();requestAnimationFrame(()=>{const el=document.getElementById('stage-'+i);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.style.outline='2px solid var(--accent)';setTimeout(()=>el.style.outline='',1600)}})}
+function kpi(parent,cls,label,value,hint){const c=E('section',undefined,'card kpi '+cls);c.append(E('div',label,'label'),E('p',value,'value'));if(hint)c.append(E('p',hint,'hint'));parent.append(c);return c}
+
+function homeUI(root){
+  const head=E('div',undefined,'dash-head');head.append(E('h2','Обзор стройки'),E('span',date(),'muted'));root.append(head);
+
+  // Общий прогресс
+  const o=overall(state),next=state.stages.findIndex(x=>x.p<100);
+  const top=E('div',undefined,'grid two');root.append(top);
+  const hero=card(top);hero.classList.add('hero');
+  const ring=E('div',undefined,'ring');ring.style.setProperty('--p',String(clampPct(o.avg)));
+  const inner=E('div');inner.append(E('b',Math.round(o.avg)+'%'),E('span','готовность'));ring.append(inner);
+  ring.setAttribute('role','img');ring.setAttribute('aria-label','Общий прогресс '+fmtPct(o.avg));
+  const info=E('div',undefined,'hero-info');
+  info.append(E('div','Следующий шаг','muted'),E('p',next<0?'Все этапы отмечены':(next+1)+'. '+STAGES[next],'next'));
+  if(next>=0){bar(info,state.stages[next].p,'thin');info.append(E('p','Этап выполнен на '+fmtPct(clampPct(state.stages[next].p)),'muted'))}
+  const chips=E('div',undefined,'chips');
+  chips.append(E('span','Завершено '+o.done+' из '+STAGES.length,'chip'),E('span','В работе '+o.started,'chip'));
+  if(o.weighted!==null)chips.append(E('span','С учётом сметы '+fmtPct(o.weighted),'chip'));
+  info.append(chips);
+  if(next>=0)button(info,'Открыть этап',()=>goStage(next),'secondary');
+  hero.append(ring,info);
+
+  // Сводка по работе
+  const ops=card(top,'Сейчас на объекте');
+  const openOrders=state.orders.filter(x=>!['received','cancelled'].includes(x.status)).length;
+  const openReq=state.requests.filter(x=>!['done','cancelled'].includes(x.status)).length;
+  const need=state.items.filter(x=>x.cat==='Материалы'&&x.qty>ordered(state,x.id)).length;
+  [['Позиций в смете',state.items.length],['Материалов не заказано',need],['Заказов в пути',openOrders],['Открытых заявок',openReq],['Партнёров',state.partners.length]].forEach(([t,v])=>{
+    const r=E('div',undefined,'stage-row');r.style.cursor='default';
+    const tp=E('div',undefined,'top');tp.append(E('b',t),E('span',String(v),'pct'));r.append(tp);ops.append(r);
+  });
+
+  // Бюджет: смета / оплачено / остаток (те же формулы, что в кассе и отчёте инвестору)
+  root.append(E('h3','Бюджет'));
+  const plan=state.items.reduce((a,x)=>a+total(x),0);
+  const kp=E('div',undefined,'kpis');root.append(kp);
+  kpi(kp,'k-plan','Смета клиенту',rub(plan),state.items.length+' поз. · с наценкой');
+  if(owner){
+    const inc=state.income.reduce((a,x)=>a+x.amount,0),paid=net(state);
+    const left=Math.max(0,plan-inc),pct=plan>0?inc/plan*100:0;
+    kpi(kp,'k-paid','Оплачено',rub(inc),'Поступило от инвестора · '+fmtPct(clampPct(pct)));
+    kpi(kp,'k-left','Остаток',rub(left),'Осталось финансировать');
+    const fb=card(root);
+    const t=E('div',undefined,'stage-row');t.style.cursor='default';const tp=E('div',undefined,'top');tp.append(E('b','Финансирование сметы'),E('span',fmtPct(clampPct(pct)),'pct'));t.append(tp);fb.append(t);
+    bar(fb,pct,'money');
+    fb.append(E('p','Выплачено поставщикам (чистыми) '+rub(paid)+' · на объекте '+rub(inc-paid),'muted'));
+  }else{
+    const lk=E('section',undefined,'card kpi k-paid locked');
+    const tx=E('div');tx.append(E('div','Оплачено и остаток','label'),E('p','Скрыто до открытия кассы','hint'));
+    lk.append(tx);button(lk,'Открыть кассу',()=>{tab='money';render();window.scrollTo(0,0)},'primary');
+    kp.append(lk);
+  }
+
+  // Прогресс по этапам
+  const st=card(root,'Прогресс по этапам');
+  st.append(E('p','Нажмите на этап, чтобы отметить выполнение.','muted'));
+  const list=E('div',undefined,'stages-list');st.append(list);
+  STAGES.forEach((name,i)=>{
+    const p=clampPct(state.stages[i].p),r=E('button',undefined,'stage-row'+(i===next?' current':''));r.type='button';
+    const tp=E('div',undefined,'top');tp.append(E('b',(i+1)+'. '+name),E('span',fmtPct(p),'pct'));
+    r.append(tp);bar(r,p,'thin');
+    const sum=stageTotal(state,i);if(sum>0)r.append(E('div','Смета этапа '+rub(sum),'sub'));
+    r.onclick=()=>goStage(i);
+    list.append(r);
+  });
+}
+
+function projectUI(root){
+  const c=card(root,'Объект и настройки');
+  const a=input(c,'Адрес',state.settings.address);
+  const m=input(c,'WhatsApp менеджера',state.settings.manager);
+  const inv=input(c,'WhatsApp инвестора (для отчёта)',state.settings.investor||'');
+  const t=select(c,'Тема',[['light','Светлая'],['dark','Тёмная'],['black','Чёрная']],state.settings.theme);
+  const defaults={};
+  CATS.forEach(k=>defaults[k]=input(c,k+': наценка для НОВЫХ позиций, %',state.settings.markups[k]??0,'number'));
+  button(c,'Сохранить настройки',()=>commit(s=>{
+    const phone=m.value.replace(/\D/g,'');
+    assert(!phone||/^\d{10,15}$/.test(phone),'Проверьте телефон менеджера');
+    const invPhone=inv.value.replace(/\D/g,'');
+    assert(!invPhone||/^\d{10,15}$/.test(invPhone),'Проверьте телефон инвестора');
+    const markups={};CATS.forEach(k=>{const v=Number(defaults[k].value);assert(Number.isFinite(v)&&v>=0&&v<=500,'Наценка 0–500%');markups[k]=v});
+    s.settings={...s.settings,address:a.value.trim(),manager:phone,investor:invPhone,theme:t.value,markups};
+  }),'primary');
+
+  const b=card(root,'Копии и импорт');
+  button(b,'Подготовить резервную копию',backup);
+  const f=input(b,'Открыть JSON-копию','','file');f.accept='.json,application/json';
+  f.onchange=()=>{const x=f.files[0];f.value='';if(x)safe(()=>importPreview(x))};
+  button(b,'Сохранить архив последнего импорта',async()=>{
+    assert(state.extra.lastImport,'Архива нет');
+    const a=await getRow('archives',state.extra.lastImport);assert(a,'Архив не найден');
+    await download('import-archive.json',new Blob([JSON.stringify(a)],{type:'application/json'}));
+  });
+
+  const media=card(root,'Фото и документы');
+  const kind=select(media,'Тип',[['photo','Фото'],['document','Документ']]);
+  const target=select(media,'Раздел',[['project:N','Проект: север'],['project:S','Проект: юг'],['project:W','Проект: запад'],['project:E','Проект: восток'],['actual:N','Факт: север'],['actual:S','Факт: юг'],['actual:W','Факт: запад'],['actual:E','Факт: восток'],...STAGES.map((n,i)=>['stage:'+i,'Этап '+(i+1)])]);
+  const file=input(media,'До 20 МБ, всего 60 МБ','','file');file.accept='application/pdf,image/jpeg,image/png,image/webp';
+  file.onchange=()=>{const x=file.files[0];file.value='';if(x)safe(()=>addFile(x,kind.value,target.value))};
+  state.media.forEach(m=>{
+    const box=card(media,m.name);
+    box.append(E('p',m.target+' · '+Math.round(m.size/1024)+' КБ'));
+    button(box,'Открыть / сохранить',async()=>{
+      const row=await getRow('media',m.id);assert(row?.blob,'Файл отсутствует');
+      if(m.kind==='photo'){const u=URL.createObjectURL(row.blob);urls.push(u);const im=E('img',undefined,'photo');im.src=u;im.alt=m.name;box.append(im)}
+      else await download(m.name,row.blob);
+    });
+    button(box,'Удалить',()=>confirm('Удалить '+m.name+'?',()=>commit(s=>s.media=s.media.filter(x=>x.id!==m.id))));
+  });
+}
+
+function stagesUI(root){
+  const n=state.stages.findIndex(x=>x.p<100);
+  const head=card(root,'Следующий шаг');head.append(E('p',n<0?'Все этапы отмечены':STAGES[n]));
+  const o=overall(state);bar(head,o.avg);head.append(E('p','Общий прогресс '+fmtPct(o.avg)+' · завершено '+o.done+' из '+STAGES.length,'muted'));
+  root.append(E('p','Ручные отметки не заменяют проект и допуск специалиста.'));
+  STAGES.forEach((name,i)=>{
+    const c=card(root,(i+1)+'. '+name);
+    c.id='stage-'+i;c.style.scrollMarginTop='80px';
+    bar(c,state.stages[i].p);
+    c.append(E('p',GUIDE[i],'muted'));
+    const p=input(c,'Выполнено, %',state.stages[i].p,'number');
+    button(c,'Сохранить',()=>commit(s=>s.stages[i].p=Number(p.value)));
+    c.append(E('p','Смета этапа '+rub(state.items.filter(x=>x.stage===i).reduce((a,x)=>a+total(x),0))));
+    button(c,'Нужен исполнитель',()=>requestForm(i));
+  });
+}
+
+function dependent(id){return state.orders.some(o=>o.lines.some(l=>l.itemId===id))||state.payments.some(p=>p.itemId===id)||state.usage.some(u=>u.itemId===id)||state.requests.some(r=>r.itemIds.includes(id))}
+
+function estimateUI(root){
+  const c=card(root,'Смета');
+  button(c,'Добавить позицию',()=>itemForm(),'primary');
+  button(c,'Геометрия свай',piles);
+  button(c,'Клиентская печать / PDF',printEstimate);
+  button(c,'CSV клиентский',()=>exportCSV(false));
+  button(c,'CSV с закупкой',()=>exportCSV(true));
+  button(c,'Отчёт инвестору в WhatsApp',shareInvestor);
+  c.append(E('p','Итог строки = закупочная сумма + наценка.'));
+  state.items.forEach(x=>{
+    const box=card(root,x.name);
+    box.append(E('p',x.cat+' · '+x.qty+' '+x.unit+' · клиенту '+rub(total(x))));
+    if(x.eta)box.append(E('p','Дата '+x.eta));
+    if(owner){
+      box.append(E('p','Закупка '+rub(cost(x))+' · наценка '+x.markup+'%'));
+      button(box,'Изменить',()=>itemForm(x));
+      button(box,'Удалить',()=>{
+        access();assert(!dependent(x.id),'Есть связанные записи');
+        confirm('Удалить позицию?',()=>{access();return commit(s=>s.items=s.items.filter(i=>i.id!==x.id))});
+      });
+    }
+  });
+}
+
+function itemForm(old=null){
+  access();
+  const fields=form(old?'Правка позиции':'Новая позиция',[
+    ['name','Название',old?.name],
+    ['cat','Категория',old?.cat||CATS[0],CATS.map(x=>[x,x])],
+    ['qty','Количество',old?.qty,'number'],
+    ['unit','Единица',old?.unit],
+    ['price','Закупочная цена, ₽',old?old.price/100:0,'number'],
+    ['markup','Наценка, %',old?.markup??state.settings.markups[CATS[0]],'number'],
+    ['stage','Этап',String(old?.stage??-1),stageOptions()],
+    ['eta','Плановая дата',old?.eta,'date'],
+    ['comment','Комментарий',old?.comment]
+  ],async v=>{
+    access();
+    const x={...(old||{}),id:old?.id||uid(),name:v.name.trim(),cat:v.cat,qty:positive(v.qty),unit:v.unit.trim(),price:cents(v.price),markup:Number(v.markup),stage:Number(v.stage),eta:v.eta,comment:v.comment,offers:old?.offers||[]};
+    if(old&&dependent(old.id))assert(old.cat===x.cat&&old.unit===x.unit,'Нельзя менять категорию/единицу связанной позиции');
+    await commit(s=>{
+      if(old){const i=s.items.findIndex(y=>y.id===old.id);assert(i>=0,'Позиция исчезла');s.items[i]=x}
+      else s.items.push(x);
+    });
+  });
+  fields.cat.onchange=()=>{if(!old)fields.markup.value=state.settings.markups[fields.cat.value]??0};
+}
+
+function piles(){
+  access();
+  form('Объём свай — не расчёт несущей способности',[
+    ['n','Количество','','number'],
+    ['d','Диаметр, мм','','number'],
+    ['l','Длина, м','','number'],
+    ['reserve','Запас владельца, %',0,'number']
+  ],async v=>{
+    access();
+    const n=positive(v.n),d=positive(v.d)/1000,l=positive(v.l),r=Number(v.reserve);
+    assert(Number.isInteger(n)&&Number.isFinite(r)&&r>=0&&r<=100,'Проверьте число и запас');
+    const qty=Math.ceil(n*Math.PI*d*d/4*l*(1+r/100)*1000)/1000;
+    await commit(s=>s.items.push({id:uid(),name:'Бетон свай — параметры по проекту',cat:'Материалы',qty,unit:'м³',price:0,markup:s.settings.markups['Материалы'],stage:4,eta:'',comment:'Армирование — по проекту',offers:[]}));
+  });
+}
+
+function supplyUI(root){
+  const c=card(root,'Снабжение');
+  button(c,'Новый заказ',()=>orderForm(),'primary');
+  button(c,'Списать в работу',usageForm);
+  button(c,'Запрос цен',()=>textBox('Запрос цен',['Укажите цену, наличие, доставку и срок.',...state.items.filter(x=>x.cat==='Материалы'&&x.qty>ordered(state,x.id)).map(x=>x.name+': '+(x.qty-ordered(state,x.id))+' '+x.unit),'Адрес: '+state.settings.address].join('\n')));
+  state.items.filter(x=>x.cat==='Материалы').forEach(x=>{
+    const box=card(root,x.name),need=Math.max(0,x.qty-ordered(state,x.id));
+    box.append(E('p','План '+x.qty+' · заказано '+ordered(state,x.id)+' · принято '+received(state,x.id)+' · использовано '+used(state,x.id)+' · остаток '+stock(state,x.id)+' · не заказано '+need+' '+x.unit));
+    button(box,'Добавить предложение',()=>offerForm(x));
+    x.offers.map(o=>({...o,sum:o.delivery===null?null:Math.round(need*o.price)+o.delivery})).sort((a,b)=>(a.sum??Infinity)-(b.sum??Infinity)).forEach(o=>{
+      const row=card(box,o.supplier);
+      row.append(E('p','Цена '+rub(o.price)+' · '+(o.sum===null?'доставка неизвестна':('на потребность с доставкой '+rub(o.sum)))+' · '+(o.date||'дата не указана')));
+      if(need>0)button(row,'Заказать',()=>orderForm(x,o));
+    });
+  });
+  state.orders.slice().reverse().forEach(o=>{
+    const box=card(root,o.supplier);
+    const goods=o.lines.reduce((a,l)=>a+Math.round(l.qty*l.price),0);
+    box.append(E('p',o.status+' · '+(o.delivery===null?'Товар '+rub(goods)+', доставка неизвестна':rub(goods+o.delivery))));
+    o.lines.forEach(l=>box.append(E('p',state.items.find(x=>x.id===l.itemId).name+': '+l.received+' / '+l.qty)));
+    if(owner)box.append(E('p','Выплаты по заказу '+rub(net(state,p=>p.orderId===o.id))));
+    if(o.status!=='cancelled'){
+      button(box,'Приёмка',()=>receiveForm(o));
+      button(box,'Отменить',()=>confirm('Отменить заказ без удаления истории?',()=>commit(s=>{
+        const v=s.orders.find(x=>x.id===o.id);
+        assert(!v.lines.some(l=>l.received>0),'Есть приёмка');
+        assert(net(s,p=>p.orderId===v.id)===0,'Верните оплату заказа');
+        v.status='cancelled';
+      })));
+    }
+  });
+}
+
+function offerForm(x){
+  form('Предложение',[
+    ['supplier','Поставщик'],
+    ['price','Цена единицы, ₽','','number'],
+    ['delivery','Доставка на потребность, ₽; пусто = неизвестно','','number'],
+    ['date','Проверено',date(),'date']
+  ],async v=>{
+    assert(validDate(v.date),'Неверная дата');
+    const o={id:uid(),supplier:v.supplier.trim(),price:cents(v.price),delivery:v.delivery.trim()===''?null:cents(v.delivery),date:v.date};
+    await commit(s=>{s.items.find(i=>i.id===x.id).offers.push(o);s.priceLog.push({...o,id:uid(),itemId:x.id})});
+  });
+}
+
+function orderForm(x=null,o=null){
+  const rows=state.items.filter(x=>x.cat==='Материалы');
+  assert(rows.length,'Добавьте материалы');
+  form('Черновик заказа',[
+    ['itemId','Материал',x?.id||rows[0].id,rows.map(i=>[i.id,i.name])],
+    ['supplier','Поставщик',o?.supplier],
+    ['qty','Количество',x?Math.max(0,x.qty-ordered(state,x.id)):'','number'],
+    ['price','Цена единицы, ₽',o?o.price/100:'','number'],
+    ['delivery','Доставка на ВЕСЬ заказ, ₽; пусто = неизвестно',o?.delivery!=null?o.delivery/100:'','number'],
+    ['comment','Условия']
+  ],v=>commit(s=>s.orders.push({id:uid(),supplier:v.supplier.trim(),date:date(),eta:'',status:'draft',delivery:v.delivery.trim()===''?null:cents(v.delivery),comment:v.comment,lines:[{itemId:v.itemId,qty:positive(v.qty),price:cents(v.price),received:0}]})));
+}
+
+function receiveForm(o){
+  form('Всего принято по заказу',o.lines.map((l,i)=>['q'+i,state.items.find(x=>x.id===l.itemId).name+' / план '+l.qty,l.received,'number']),v=>commit(s=>{
+    const row=s.orders.find(x=>x.id===o.id);
+    assert(row&&row.status!=='cancelled','Заказ недоступен');
+    row.lines.forEach((l,i)=>l.received=Number(v['q'+i]));
+    row.status=row.lines.every(l=>l.received===l.qty)?'received':row.lines.some(l=>l.received>0)?'partial':'draft';
+  }));
+}
+
+function usageForm(){
+  const rows=state.items.filter(x=>x.cat==='Материалы'&&stock(state,x.id)>0);
+  assert(rows.length,'Нет материалов на складе');
+  form('Списание',[
+    ['itemId','Материал',rows[0].id,rows.map(x=>[x.id,x.name+' / '+stock(state,x.id)])],
+    ['qty','Количество','','number'],
+    ['note','Основание']
+  ],v=>commit(s=>s.usage.push({id:uid(),itemId:v.itemId,qty:positive(v.qty),note:v.note,date:date()})));
+}
+
+function moneyUI(root){
+  const c=card(root,'Касса');
+  c.append(E('p','PIN скрывает интерфейс, но не шифрует базу и копию.'));
+  if(!owner){
+    const a=input(c,state.pin?'PIN':'Новый PIN 6–12 цифр','','password');
+    const b=state.pin?null:input(c,'Повторите PIN','','password');
+    button(c,state.pin?'Открыть':'Установить',()=>unlock(a.value,b?.value),'primary');
+    if(state.pin)button(c,'Забыли PIN — сбросить',()=>confirm('Сброс PIN',
+      ()=>commit(s=>{s.pin=null})));
+    return;
+  }
+  button(c,'Закрыть',lock);
+  button(c,'Сменить PIN',()=>confirm('Сброс PIN',
+    ()=>commit(s=>{s.pin=null})));
+  const inc=state.income.reduce((a,x)=>a+x.amount,0);
+  const plan=state.items.reduce((a,x)=>a+total(x),0);
+  c.append(E('p','Поступило '+rub(inc)+' · чистые выплаты '+rub(net(state))+' · на объекте '+rub(inc-net(state))+' · осталось финансировать '+rub(Math.max(0,plan-inc))));
+  button(c,'Поступление инвестора',()=>{
+    access();
+    form('Поступление НЕ создаёт оплату поставщику',[
+      ['amount','Сумма, ₽','','number'],
+      ['note','Комментарий']
+    ],v=>{access();return commit(s=>s.income.push({id:uid(),amount:cents(v.amount),note:v.note,date:date()}))});
+  },'primary');
+  button(c,'Выплата / возврат',paymentForm);
+  button(c,'Отчёт инвестору',shareInvestor);
+  button(c,'Экспорт журнала платежей CSV',exportPaymentsCSV);
+  state.income.slice().reverse().forEach(x=>card(root,x.date+' · поступление '+rub(x.amount)).append(E('p',x.note)));
+  state.payments.slice().reverse().forEach(x=>card(root,x.date+' · '+x.type+' '+rub(x.amount)).append(E('p',x.note)));
+}
+
+function paymentForm(){
+  access();
+  form('Фактическая операция',[
+    ['type','Тип','payment',[['payment','Оплата поставщику'],['refund','Возврат от поставщика']]],
+    ['amount','Сумма, ₽','','number'],
+    ['date','Дата',date(),'date'],
+    ['itemId','Позиция','',[['','Без позиции'],...state.items.map(x=>[x.id,x.name])]],
+    ['orderId','Заказ','',[['','Без заказа'],...state.orders.map(x=>[x.id,x.supplier+' / '+x.id.slice(-6)])]],
+    ['note','Контрагент / назначение']
+  ],v=>{access();return commit(s=>s.payments.push({id:uid(),type:v.type,amount:cents(v.amount),date:v.date,itemId:v.itemId||null,orderId:v.orderId||null,note:v.note}))});
+}
+
+function teamsUI(root){
+  const c=card(root,'Бригады и заявки');
+  button(c,'Добавить партнёра',()=>{
+    access();
+    form('Партнёр',[['name','Имя / компания'],['phone','Телефон'],['specialty','Специализация'],['terms','Условия']],v=>{access();return commit(s=>s.partners.push({...v,id:uid()}))});
+  });
+  button(c,'Новая заявка',()=>requestForm(-1),'primary');
+  state.partners.forEach(p=>card(root,p.name).append(E('p',p.phone+' · '+(p.specialty||''))));
+  state.requests.slice().reverse().forEach(r=>{
+    const box=card(root,r.title);
+    box.append(E('p',r.status+' · объём работ '+r.volume+' '+r.unit));
+    button(box,'Текст / копировать',()=>textBox('Заявка',requestText(r)));
+    button(box,'WhatsApp менеджеру',async()=>{
+      assert(/^\d{10,15}$/.test(state.settings.manager),'Укажите телефон менеджера');
+      const url='https://wa.me/'+state.settings.manager+'?text='+encodeURIComponent(requestText(r));
+      window.open(url,'_blank','noopener,noreferrer');
+      notify('Открыт мессенджер. Получение не подтверждено.');
+      if(r.status==='draft'){
+        try{await commit(s=>s.requests.find(x=>x.id===r.id).status='prepared')}
+        catch(e){console.error(e);notify('WhatsApp открыт, но статус не сохранён: '+e.message)}
+      }
+    });
+    if(!['done','cancelled'].includes(r.status)){
+      button(box,'Выбрать исполнителя',()=>{
+        assert(state.partners.length,'Добавьте партнёра');
+        assert(!state.ledger.some(l=>l.requestId===r.id),'Есть финансовая история');
+        form('Исполнитель',[
+          ['partnerId','Партнёр',r.partnerId||state.partners[0].id,state.partners.map(p=>[p.id,p.name])],
+          ['conditions','Условия предложения']
+        ],v=>commit(s=>{
+          assert(!state.ledger.some(l=>l.requestId===r.id),'Есть финансовая история');
+          const x=s.requests.find(x=>x.id===r.id);
+          x.partnerId=v.partnerId;x.status='assigned';
+          x.offers.push({id:uid(),partnerId:v.partnerId,conditions:v.conditions,date:date()});
+        }));
+      });
+      if(r.partnerId)button(box,'Завершить',()=>confirm('Работы действительно завершены?',()=>commit(s=>s.requests.find(x=>x.id===r.id).status='done')));
+    }
+    if(owner&&r.partnerId){
+      const t=commissions(state,r.id,r.partnerId);
+      box.append(E('p','Действует '+rub(t.effective)+' · чисто получено '+rub(t.net)+' · баланс '+rub(t.balance)));
+      button(box,'Операция комиссии',()=>ledgerForm(r));
+    }
+  });
+  if(owner){state.ledger.slice().reverse().forEach(l=>card(root,l.type+' '+rub(l.amount)).append(E('p',l.date+' · '+l.basis)))}
+}
+
+function requestForm(stage){
+  form('Работы: объём подтвердите отдельно от материала',[
+    ['title','Что сделать'],
+    ['description','Описание'],
+    ['volume','Объём работ','','number'],
+    ['unit','Единица'],
+    ['contact','Контакт'],
+    ['address','Адрес',state.settings.address]
+  ],v=>{
+    assert(v.volume.trim()!==''&&Number.isFinite(Number(v.volume))&&Number(v.volume)>=0,'Укажите объём');
+    return commit(s=>s.requests.push({...v,id:uid(),stage,volume:Number(v.volume),status:'draft',partnerId:null,itemIds:[],offers:[]}));
+  });
+}
+
+function requestText(r){
+  return ['Заявка '+r.id.slice(-8),'Этап: '+(STAGES[r.stage]||'не указан'),r.title,r.description,'Объём: '+r.volume+' '+r.unit,'Адрес: '+r.address,'Контакт: '+r.contact,'Укажите стоимость, состав работ и сроки.'].filter(Boolean).join('\n');
+}
+
+function ledgerForm(r){
+  access();
+  form('Комиссия отдельно от денег стройки',[
+    ['type','Событие','accrual',[['accrual','Начисление'],['reduction','Уменьшение обязательства'],['receipt','Получение'],['return','Возврат денег партнёру']]],
+    ['amount','Подтверждённая сумма, ₽','','number'],
+    ['basis','Основание / документ'],
+    ['reference','Уникальный номер операции партнёра (если есть)']
+  ],v=>{
+    access();
+    return commit(s=>{
+      const x=s.requests.find(x=>x.id===r.id);
+      assert(x.partnerId===r.partnerId,'Исполнитель изменился');
+      if(v.type==='accrual')assert(x.status==='done','Сначала подтвердите завершение');
+      s.ledger.push({...v,id:uid(),requestId:r.id,partnerId:r.partnerId,date:date(),amount:cents(v.amount)});
+    });
+  });
+}
+
+/* КОНЕЦ ЧАСТИ 2 *//* ЧАСТЬ 3: PIN, файлы, миграция, экспорт, запуск */
+function b64(a){let s='';a.forEach(b=>s+=String.fromCharCode(b));return btoa(s)}
+
+async function hash(pin,salt){
+  assert(globalThis.crypto?.subtle,'Web Crypto недоступен');
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+  return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:150000,hash:'SHA-256'},k,256)));
+}
+
+async function unlock(pin,repeat){
+  assert(!pinBusy&&Date.now()>=pinAfter,'Подождите перед повтором');
+  assert(/^\d{6,12}$/.test(pin),'PIN: 6–12 цифр');
+  pinBusy=true;
+  const e=epoch;
+  try{
+    if(!state.pin){
+      assert(pin===repeat,'PIN не совпадает');
+      assert(globalThis.crypto?.subtle,'Нет Web Crypto');
+      const salt=b64(crypto.getRandomValues(new Uint8Array(16)));
+      const h=await hash(pin,salt);
+      assert(e===epoch&&!document.hidden,'Повторите вход');
+      await commit(s=>{assert(!s.pin,'PIN уже установлен');s.pin={salt,hash:h}});
+    }else{
+      const old=copy(state.pin),h=await hash(pin,old.salt);
+      if(h!==old.hash){pinAfter=Date.now()+3000;throw Error('Неверный PIN')}
+      assert(state.pin?.hash===old.hash&&state.pin?.salt===old.salt,'PIN изменился');
+    }
+    assert(e===epoch&&!document.hidden,'Касса осталась закрыта. Повторите вход.');
+    owner=true;active=Date.now();render();
+  }finally{pinBusy=false}
+}
+
+function lock(){owner=false;epoch++;closeModal();if(ready)render()}
+
+async function signature(blob){
+  const h=Array.from(new Uint8Array(await blob.slice(0,12).arrayBuffer())).map(x=>x.toString(16).padStart(2,'0')).join('');
+  assert(
+    blob.type==='application/pdf'?h.startsWith('255044462d'):
+    blob.type==='image/jpeg'?h.startsWith('ffd8ff'):
+    blob.type==='image/png'?h.startsWith('89504e470d0a1a0a'):
+    blob.type==='image/webp'?h.startsWith('52494646')&&h.slice(16,24)==='57454250':false,
+    'Тип не совпадает с сигнатурой'
+  );
+}
+
+function dataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)})}
+
+function decode(text){
+  assert(typeof text==='string'&&text.length<=30*1024*1024,'Слишком большой файл');
+  const m=/^data:(application\/pdf|image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]*={0,2})$/.exec(text);
+  assert(m,'Допустим только встроенный PDF/JPEG/PNG/WebP');
+  const raw=atob(m[2]),a=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)a[i]=raw.charCodeAt(i);
+  return new Blob([a],{type:m[1]});
+}
+
+async function addFile(file,kind,target){
+  assert(file.size>0&&file.size<=MAX_FILE,'Файл до 20 МБ');
+  await signature(file);
+  assert(kind!=='photo'||file.type.startsWith('image/'),'Нужна картинка');
+  const m={id:uid(),name:file.name,kind,target:kind==='photo'?target:'',mime:file.type,size:file.size,date:date()};
+  await commit(s=>s.media.push(m),{files:[{id:m.id,blob:file}]});
+  notify('Файл записан отдельно от сметы');
+}
+
+async function download(name,blob){
+  const f=typeof File==='function'?new File([blob],name,{type:blob.type}):null;
+  if(f&&navigator.canShare?.({files:[f]})&&navigator.share){
+    try{await navigator.share({files:[f],title:name});notify('Передано');return}
+    catch(e){if(e.name==='AbortError'){notify('Отменено');return}throw e}
+  }
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),60000);
+  notify('Скачивание запрошено');
+}
+
+async function backup(){
+  assert(ready&&!busy,'Дождитесь записи');
+  const snapshot=copy(state),revision=state.revision,files=[];
+  validate(snapshot);
+  for(const m of snapshot.media){
+    const row=await getRow('media',m.id);
+    assert(row?.blob&&row.blob.size===m.size&&row.blob.type===m.mime,'Файл не совпадает: '+m.name);
+    await signature(row.blob);
+    files.push({id:m.id,data:await dataURL(row.blob)});
+  }
+  assert(state.revision===revision&&!busy,'Проект изменился. Копия заново.');
+  const archive=state.extra.lastImport?await getRow('archives',state.extra.lastImport):null;
+  const blob=new Blob([JSON.stringify({format:'stroisam33-backup',state:snapshot,files,archive})],{type:'application/json'});
+  assert(blob.size<=MAX_BACKUP,'Копия > 100 МБ');
+  const d=modal('Копия подготовлена');
+  d.append(E('p','Содержит закупку, наценки, комиссии. Не отправляйте инвестору.'));
+  button(d,'Сохранить',()=>download('stroisam33-'+date()+'.json',blob),'primary');
+}
+
+function checkKeys(v,depth=0){
+  assert(depth<100,'Глубокая структура');
+  if(!v||typeof v!=='object')return;
+  Object.keys(v).forEach(k=>{assert(!['__proto__','prototype','constructor'].includes(k),'Опасный ключ');checkKeys(v[k],depth+1)});
+}
+
+async function nativeImport(p){
+  const s=copy(p.state);
+  const expected={
+    'stroisam33-backup':'stroisam33',
+    'stroisam32-backup':'stroisam32',
+    'stroisam31-backup':'stroisam31',
+    'stroisam-v30-backup':'stroisam-v30'
+  }[p.format];
+  assert(expected&&s&&s.app===expected,'Формат копии не совпадает с версией состояния');
+  if(['stroisam32','stroisam31','stroisam-v30'].includes(s.app))s.app='stroisam33';
+  fillInvestor(s);
+  validate(s);
+  assert(Array.isArray(p.files)&&p.files.length===s.media.length,'Нет медиаархива');
+  const map=new Map(),files=[];
+  for(const f of p.files){assert(!map.has(f.id),'Дубликат файла');const blob=decode(f.data);await signature(blob);map.set(f.id,blob)}
+  for(const m of s.media){const blob=map.get(m.id);assert(blob&&blob.size===m.size&&blob.type===m.mime,'Несовпадение '+m.name);files.push({id:m.id,blob})}
+  return {state:s,files,archive:p.archive||null,notes:[]};
+}
+
+async function legacyImport(payload,decisions){
+  const old=payload.state||payload;
+  const isR=old.app==='stroisam-29r';
+  const s=fresh(),notes=[],files=[],maps={};
+  assert(Array.isArray(old.items)&&Array.isArray(old.stages)&&old.stages.length===19,'Нужна копия с 19 этапами');
+  const req=isR?'requests':'serviceRequests';
+  const led=isR?'ledger':'partnerLedger';
+  for(const k of ['items','orders','payments','income','usage','partners',req,led]){
+    const rows=old[k]||[];
+    assert(Array.isArray(rows),'Неверный раздел '+k);
+    const m=new Map();
+    rows.forEach(x=>{assert(x&&x.id!==undefined&&x.id!==null,'Нет ID');const key=String(x.id);assert(!m.has(key),'Дубликат ID');m.set(key,uid())});
+    maps[k]=m;
+  }
+  function ref(k,id,required=false){if(id===null||id===undefined||id===''){assert(!required,'Нет связи '+k);return null}const v=maps[k].get(String(id));assert(v,'Разрыв '+k+': '+id);return v}
+  function cash(v){if(isR){moneyOK(v);return v}return cents(v)}
+  s.settings.address=String(old.settings?.address||'');
+  s.settings.manager=String(old.settings?.manager||old.settings?.managerWhatsapp||'').replace(/\D/g,'');
+  s.settings.investor=String(old.settings?.investor||old.settings?.whatsapp||'').replace(/\D/g,'');
+  s.settings.theme=['light','dark','black'].includes(old.settings?.theme)?old.settings.theme:'dark';
+  s.stages=old.stages.map(x=>({p:typeof x==='number'?x:x.p}));
+  for(const x of old.items){
+    const offers=(x.offers||[]).map(o=>({id:uid(),supplier:String(o.supplier||o.s||''),price:cash(o.price??o.p),delivery:(o.delivery??o.dl)==null?null:cash(o.delivery??o.dl),date:String(o.date||o.d||''),legacy:copy(o)}));
+    s.items.push({id:ref('items',x.id,true),name:String(x.name||''),cat:isR?(x.kind==='material'?'Материалы':'Работы'):x.cat,qty:x.qty,unit:String(x.unit||''),price:cash(x.price),markup:Number(isR?x.markup:x.margin??0),stage:isR?x.stage:x.stg??-1,eta:String(x.eta||''),comment:String(x.comment||''),offers,legacy:copy(x)});
+  }
+  for(const o of old.orders||[]){
+    const rows=isR?o.lines:o.items;
+    assert(Array.isArray(rows),'Нет строк заказа');
+    s.orders.push({id:ref('orders',o.id,true),supplier:String(o.supplier||o.sup||''),date:String(o.date||''),eta:String(o.eta||''),status:o.status,delivery:o.delivery==null?null:cash(o.delivery),comment:String(o.comment||''),lines:rows.map(l=>({itemId:ref('items',l.itemId,true),qty:l.qty,price:cash(l.price),received:l.received,legacy:copy(l)})),legacy:copy(o)});
+  }
+  for(const p of old.payments||[]){
+    const choice=decisions.payments[String(p.id)];
+    assert(choice,'Не классифицирован платёж '+p.id);
+    assert(validDate(p.date),'Неверная дата '+p.id);
+    const value=cash(p.amount);
+    const note=[p.note,p.purpose,p.recipient,p.comment].filter(Boolean).join(' / ');
+    if(choice==='exclude'){notes.push('Не включён: '+p.id+' / '+rub(value));continue}
+    if(choice==='income'){s.income.push({id:uid(),date:p.date,amount:value,note,legacy:copy(p)});continue}
+    const types={advance:'payment',payment:'payment',additional:'payment',refund:'refund',correction:'refund'};
+    assert(types[p.type],'Неизвестный тип платежа');
+    if(p.type==='correction')assert(decisions.correction,'Подтвердите смысл correction');
+    s.payments.push({id:ref('payments',p.id,true),date:p.date,amount:value,type:types[p.type],itemId:ref('items',p.itemId),orderId:ref('orders',p.orderId),note,legacy:copy(p)});
+  }
+  for(const x of old.items){
+    if(isR)break;
+    const field=cash(x.paid??0);
+    const journal=net(s,p=>p.itemId===ref('items',x.id,true));
+    if(field!==journal){assert(decisions.journal,'Расхождения paid. Нужен выбор.');notes.push(x.name+': paid '+rub(field)+', журнал '+rub(journal))}
+  }
+  for(const x of old.income||[])s.income.push({id:ref('income',x.id,true),date:validDate(x.date)?x.date:(()=>{throw Error('Неверная дата поступления')})(),amount:cash(x.amount),note:String(x.note||x.comment||''),legacy:copy(x)});
+  for(const x of old.usage||[])s.usage.push({id:ref('usage',x.id,true),itemId:ref('items',x.itemId,true),qty:x.qty,date:String(x.date||''),note:String(x.note||''),legacy:copy(x)});
+  for(const p of old.partners||[])s.partners.push({id:ref('partners',p.id,true),name:String(p.name||''),phone:String(p.phone||''),specialty:String(p.specialty||p.spec||''),terms:String(p.terms||''),legacy:copy(p)});
+  for(const r of old[req]||[])s.requests.push({id:ref(req,r.id,true),title:String(r.title||''),description:String(r.description||r.desc||''),volume:Number(r.volume||0),unit:String(r.unit||''),stage:r.stage??-1,address:String(r.address||''),contact:String(r.contact||''),partnerId:ref('partners',r.partnerId||r.assignedPartnerId),itemIds:(r.itemIds||r.relatedItems||[]).map(id=>ref('items',id,true)),status:({ready:'prepared',cancel:'cancelled'})[r.status]||r.status,offers:copy(r.offers||[]),legacy:copy(r)});
+  for(const l of old[led]||[]){
+    const type=({accrual:'accrual',received:'receipt',receipt:'receipt',cancel:'reduction',reversal:'reduction',reduction:'reduction',return:'return'})[l.type];
+    assert(type,'Неизвестная комиссия');
+    assert(validDate(l.date),'Неверная дата комиссии');
+    s.ledger.push({id:ref(led,l.id,true),requestId:ref(req,l.requestId,true),partnerId:ref('partners',l.partnerId,true),type,amount:cash(l.amount),date:l.date,basis:String(l.basis||l.note||'Историческая'),reference:'legacy:'+l.id,legacy:copy(l)});
+  }
+  if(old.pin&&typeof old.pin==='object')s.pin=copy(old.pin);
+  else if(old.pin)notes.push('Старый PIN сброшен');
+  if(isR){
+    for(const m of old.media||[]){const blob=decode(m.data);await signature(blob);assert(blob.size===m.size&&blob.type===m.mime,'Несовпадение');const meta={...m,id:uid()};delete meta.data;s.media.push(meta);files.push({id:meta.id,blob})}
+  }else{
+    const images=payload.images||{};
+    const docs=new Map((old.docs||[]).map(d=>['doc_'+d.id,d]));
+    const needed=new Set([...docs.keys(),...old.stages.flatMap(x=>x.ph||[])]);
+    for(const k of needed)assert(Object.hasOwn(images,k),'Отсутствует файл '+k);
+    for(const [key,data] of Object.entries(images)){
+      const blob=decode(data);await signature(blob);
+      const doc=docs.get(key);
+      let kind='photo',target='';
+      if(key.startsWith('doc_')){assert(doc&&doc.size===blob.size&&doc.mime===blob.type,'Документ без описания');kind='document'}
+      else if(/^img_(proj|fact)_[NSWE]$/.test(key)){const a=key.split('_');target=(a[1]==='proj'?'project':'actual')+':'+a[2]}
+      else{const i=old.stages.findIndex(x=>(x.ph||[]).includes(key));assert(i>=0,'Неизвестное фото');target='stage:'+i}
+      const m={id:uid(),name:doc?.name||key,kind,target,mime:blob.type,size:blob.size,date:String(doc?.date||''),legacyKey:key};
+      s.media.push(m);files.push({id:m.id,blob});
+    }
+  }
+  const archiveId=uid(),original=copy(old);
+  if(isR)original.media=(original.media||[]).map(({data,...m})=>m);
+  s.extra={lastImport:archiveId,importedAt:new Date().toISOString()};
+  validate(s);
+  return {state:s,files,notes,archive:{id:archiveId,source:payload.app||old.app||'legacy',createdAt:s.extra.importedAt,originalState:original,mediaMap:s.media.map(m=>({id:m.id,legacyKey:m.legacyKey||null,name:m.name})),notes}};
+}
+
+async function importPreview(file){
+  assert(file.size>0&&file.size<=MAX_BACKUP,'Копия до 100 МБ');
+  const p=JSON.parse(await file.text());
+  checkKeys(p);
+  if(['stroisam33-backup','stroisam32-backup','stroisam31-backup','stroisam-v30-backup'].includes(p.format)){showImport(await nativeImport(p));return}
+  const old=p.state||p;
+  assert(!['stroisam33','stroisam32','stroisam31','stroisam-v30'].includes(old.app),'Нужна полная нативная копия v33/v32/v31/v30, не legacy-перенос');
+  assert(Array.isArray(old.items)&&Array.isArray(old.stages),'Не распознана старая копия');
+  const d=modal('Классификация старой копии — без записи');
+  d.append(E('p','Позиций '+old.items.length+'; платежей '+(old.payments||[]).length+'. Исходная копия не изменяется.'));
+  const choices={};
+  (old.payments||[]).forEach(x=>{
+    const box=card(d,String(x.date)+' / '+String(x.amount)+' / '+String(x.purpose||x.note||''));
+    choices[String(x.id)]=select(box,'Фактический смысл',[['','Выберите после сверки'],['payment','Выплата / возврат поставщика'],['income','Поступление инвестора'],['exclude','Только план / дубль: не учитывать']]);
+  });
+  const journal=select(d,'При расхождении paid и журнала',[['','Не решено'],['yes','Использовать журнал; paid сохранить в архиве']]);
+  const correction=select(d,'Если есть correction',[['','Не подтверждено'],['yes','Это реальные возвраты денег']]);
+  d.append(E('p','Проверьте, что поступление из payments не дублирует income.'));
+  button(d,'Проверить перенос',async()=>showImport(await legacyImport(p,{payments:Object.fromEntries(Object.entries(choices).map(([k,f])=>[k,f.value])),journal:journal.value==='yes',correction:correction.value==='yes'})),'primary');
+}
+
+function showImport(prepared){
+  const s=prepared.state,d=modal('Отчёт перед заменой проекта');
+  [
+    'Позиций '+s.items.length,'Заказов '+s.orders.length,'Файлов '+s.media.length,
+    'Закупка '+rub(s.items.reduce((a,x)=>a+cost(x),0)),
+    'Клиенту '+rub(s.items.reduce((a,x)=>a+total(x),0)),
+    'Поступления '+rub(s.income.reduce((a,x)=>a+x.amount,0)),
+    'Чистые выплаты '+rub(net(s)),
+    ...prepared.notes
+  ].forEach(t=>d.append(E('p',t)));
+  d.append(E('p','Сохраните копию текущего проекта. Подтверждение заменит только базу v33.'));
+  button(d,'Подтвердить замену',async()=>{
+    assert(ready&&!busy,'Дождитесь записи');busy=true;
+    try{
+      const next=copy(s);next.revision=state.revision+1;validate(next);
+      await persist(next,state,prepared.files,prepared.archive,true);
+      state=next;owner=false;epoch++;closeModal();render();
+      notify('Перенесено. Сверьте суммы, файлы и остатки.');
+    }finally{busy=false}
+  },'danger');
+}
+
+function printEstimate(){
+  assert(state.items.length,'Смета пуста');
+  const root=$('print');root.replaceChildren();
+  root.append(E('h1','Строй сам — смета клиенту'),E('p',state.settings.address+' · '+date()));
+  const table=E('table'),head=E('tr');
+  ['№','Наименование','Категория','Количество','Итог строки клиенту'].forEach(t=>head.append(E('th',t)));
+  table.append(head);
+  state.items.forEach((x,i)=>{
+    const row=E('tr');
+    [i+1,x.name,x.cat,x.qty+' '+x.unit,rub(total(x))].forEach(t=>row.append(E('td',String(t))));
+    table.append(row);
+  });
+  root.append(table,E('h2','Итого '+rub(state.items.reduce((a,x)=>a+total(x),0))),E('p','Наценка начислена на закупочную сумму строки. Доставка включена только если внесена отдельной позицией.'));
+  window.print();
+}
+
+function csvCell(v){
+  let s=String(v==null?'':v);
+  if(/^[\s\uFEFF]*[=+\-@]/.test(s)||/[\t\r\n]/.test(s))s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+
+async function exportCSV(internal=false){
+  assert(state.items.length,'Смета пуста');
+  if(internal)access();
+  const rows=[internal
+    ?['№','Наименование','Категория','Кол-во','Ед.','Закупочная цена единицы, ₽','Наценка, %','Итог строки клиенту, ₽']
+    :['№','Наименование','Категория','Кол-во','Ед.','Итог строки клиенту, ₽']];
+  state.items.forEach((x,i)=>{const r=[i+1,x.name,x.cat,x.qty,x.unit];
+    if(internal)r.push((x.price/100).toFixed(2),x.markup);
+    r.push((total(x)/100).toFixed(2));rows.push(r);
+  });
+  const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
+  await download((internal?'smeta-internal-':'smeta-client-')+date()+'.csv',
+    new Blob([csv],{type:'text/csv;charset=utf-8'}));
+}
+
+async function exportPaymentsCSV(){
+  access();
+  const rows=[['Дата','Тип','Сумма, ₽','Контрагент','Назначение','Позиция','Заказ']];
+  state.payments.forEach(p=>{
+    const item=p.itemId?state.items.find(x=>x.id===p.itemId):null;
+    const order=p.orderId?state.orders.find(x=>x.id===p.orderId):null;
+    rows.push([p.date,p.type==='refund'?'Возврат':'Оплата',(p.amount/100).toFixed(2),p.note||'',p.note||'',item?item.name:'',order?order.supplier:'']);
+  });
+  const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
+  await download('payments-'+date()+'.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}));
+}
+
+function shareInvestor(){
+  assert(state.items.length,'Смета пуста');
+  const plan=state.items.reduce((a,x)=>a+total(x),0);
+  const inc=state.income.reduce((a,x)=>a+x.amount,0);
+  const t=['ОТЧЁТ ПО ОБЪЕКТУ','Адрес: '+(state.settings.address||'не указан'),
+    'Дата: '+date(),'','Смета клиенту: '+rub(plan),
+    'Поступило от инвестора: '+rub(inc),
+    'Осталось финансировать: '+rub(Math.max(0,plan-inc))].join('\n');
+  const phone=state.settings.investor||'';
+  if(/^\d{10,15}$/.test(phone)){
+    window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');
+    notify('Открываем WhatsApp инвестору. Отправка не подтверждена.');
+  }else textBox('Отчёт инвестору: телефон не задан',t+'\n\nУкажите телефон инвестора в настройках.');
+}
+
+document.addEventListener('input',()=>active=Date.now());
+document.addEventListener('click',()=>active=Date.now());
+document.addEventListener('visibilitychange',()=>{if(document.hidden){epoch++;if(owner)lock()}});
+setInterval(()=>{if(owner&&Date.now()-active>300000)lock()},15000);
+window.addEventListener('unhandledrejection',e=>{e.preventDefault();console.error(e.reason);notify(e.reason?.message||String(e.reason))});
+window.addEventListener('error',e=>{if(e.error)notify(e.error.message)});
+
+async function init(){
+  try{
+    await openDB();
+    const saved=await readState();
+    if(saved){fillInvestor(saved);validate(saved);state=saved}
+    ready=true;render();
+  }catch(e){
+    ready=false;
+    $('screen').replaceChildren();
+    const c=card($('screen'),'Ошибка открытия');
+    c.append(E('p',e.message),E('p','Данные не перезаписаны. Не очищайте хранилище.'));
+    button(c,'Перезагрузить',()=>location.reload());
+    if(db)button(c,'Сохранить диагностические метаданные',async()=>{
+      const s=await readState();
+      await download('metadata-recovery.json',new Blob([JSON.stringify(s)],{type:'application/json'}));
+    });
+  }
+}
+
+init();
+</script></body></html>
