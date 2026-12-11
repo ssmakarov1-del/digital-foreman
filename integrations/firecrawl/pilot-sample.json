@@ -1,0 +1,84 @@
+{
+  "observedAt": "2026-12-12",
+  "region": "Москва",
+  "currency": "RUB",
+  "supplier": "Кирпич.ру",
+  "sourceUrl": "https://www.kirpich.ru/tsement-m-500/",
+  "note": "Pilot observations from category crawl; confirm each offer with a fresh product-page scrape before using in customer estimates.",
+  "offers": [
+    {
+      "product": "Портландцемент с пуццоланой ЦЕМ II/А-П 42,5Н, 40 кг",
+      "manufacturer": "ЦЕМРОС",
+      "price": 426.43,
+      "unit": "шт",
+      "priceKind": "exact",
+      "availability": "самовывоз со склада Москва",
+      "sku": "25873",
+      "url": "https://www.kirpich.ru/shop/sukhie_smesi/tsement/portlandtsement_s_putstsolanoy_tsem_ii_a_p_42_5n_gost_31108_2020_tu_tara_40kg_polipropilen/"
+    },
+    {
+      "product": "Портландцемент ЦЕМ II/B-Ш 42,5Н СТАРТ Betonit",
+      "manufacturer": "Бетонит",
+      "price": 435.68,
+      "unit": "шт",
+      "priceKind": "from",
+      "sku": "27032"
+    },
+    {
+      "product": "Портландцемент М500 Betonit",
+      "manufacturer": "Бетонит",
+      "price": 481.6,
+      "unit": "шт",
+      "priceKind": "from",
+      "sku": "27031"
+    },
+    {
+      "product": "Портландцемент ЦЕМ II/B-Ш 42,5Н Креп Betonit",
+      "manufacturer": "Бетонит",
+      "price": 481.6,
+      "unit": "шт",
+      "priceKind": "from",
+      "sku": "27030"
+    },
+    {
+      "product": "Цемент М-500 Хамер Д20, 40 кг",
+      "manufacturer": "Финстрой",
+      "price": 487,
+      "unit": "шт",
+      "priceKind": "from",
+      "sku": "20474"
+    },
+    {
+      "product": "Портландцемент со шлаком ЦЕМ II/А-Ш 42,5Н, 50 кг",
+      "manufacturer": "ЦЕМРОС",
+      "price": 538.66,
+      "unit": "шт",
+      "priceKind": "from",
+      "sku": "25872"
+    },
+    {
+      "product": "Цемент М-500 Хамер Д20, 50 кг",
+      "manufacturer": "Финстрой",
+      "price": 541,
+      "unit": "шт",
+      "priceKind": "from",
+      "sku": "20475"
+    },
+    {
+      "product": "Портландцемент ЦЕМ I 42,5Н, 50 кг",
+      "manufacturer": "ЦЕМРОС",
+      "price": 550.13,
+      "unit": "шт",
+      "priceKind": "from",
+      "sku": "25871"
+    },
+    {
+      "product": "Цемент М500, 50 кг Кварц",
+      "manufacturer": "Кварц",
+      "price": 674,
+      "unit": "шт",
+      "priceKind": "from",
+      "sku": "26974"
+    }
+  ]
+}
